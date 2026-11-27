@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>WeBuild Media — Proposal for {{COMPANY}}</title>
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{FONT_CSS}}
+{{SHARED_CSS}}
+
+  /* ── HERO ── */
+  #hero{
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;text-align:center;padding:100px 40px 80px;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,109,0,.16),transparent 60%),
+                linear-gradient(180deg,#000 0%,#121212 100%);
+  }
+  .grid-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,109,0,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,109,0,.045) 1px,transparent 1px);
+    background-size:80px 80px;
+  }
+  .logos-row{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    margin-bottom:36px;animation:fadeUp .5s ease both;
+  }
+  .logos-row .wordmark{height:44px;width:auto;}
+  .logos-row .client-logo{height:44px;width:auto;max-width:160px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.05);padding:4px;}
+  .logos-row .divider{width:1px;height:44px;background:rgba(255,109,0,.35);}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,109,0,.1);border:1px solid rgba(255,109,0,.25);
+    border-radius:100px;padding:6px 18px;font-size:11px;font-weight:700;
+    color:var(--accent);letter-spacing:1.6px;text-transform:uppercase;
+    margin-bottom:22px;animation:fadeUp .5s .1s ease both;
+  }
+  .hero-prepared{font-size:12px;color:#777;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;animation:fadeUp .5s .15s ease both;}
+  .hero-client{
+    font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:clamp(44px,8vw,92px);line-height:.95;
+    background:linear-gradient(135deg,#fff 25%,var(--accent) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:22px;animation:fadeUp .5s .2s ease both;
+  }
+  .hero-sub{font-size:17px;color:var(--muted);max-width:620px;line-height:1.8;margin-bottom:40px;animation:fadeUp .5s .3s ease both;}
+  .hero-ctas{animation:fadeUp .5s .4s ease both;}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:10px;color:#444;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+  /* ── OUTCOMES ── */
+  .outcome-card .icon{font-size:22px;margin-bottom:10px;}
+
+  /* ── SYSTEM STEPS ── */
+  .process-chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px;}
+  .process-chips span{
+    border:1px solid var(--line);border-radius:100px;padding:6px 14px;
+    font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;
+  }
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+  .step{background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative;}
+  .step-num{
+    font-family:'Anton',sans-serif;font-size:42px;color:var(--accent);
+    line-height:1;margin-bottom:12px;
+  }
+  .step h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:22px;margin-bottom:8px;letter-spacing:.02em;}
+  .step .sub{font-size:13px;font-weight:600;color:var(--accent-light);margin-bottom:10px;}
+  .step p{font-size:14px;color:var(--muted);line-height:1.65;}
+
+  /* ── MONTHLY DELIVERABLES ── */
+  .five-panel{
+    display:grid;grid-template-columns:1.05fr 1.2fr;gap:16px;margin-top:40px;align-items:stretch;
+  }
+  .five-hero{
+    background:radial-gradient(ellipse at 10% 0%,rgba(255,109,0,.28),transparent 55%),var(--bg3);
+    border:1px solid var(--line);border-radius:var(--radius);padding:40px 32px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .five-hero .big{
+    font-family:'Anton',sans-serif;font-size:clamp(110px,16vw,170px);
+    line-height:.8;color:var(--accent);margin-bottom:8px;
+  }
+  .five-hero h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(26px,3vw,36px);margin-bottom:12px;}
+  .five-hero p{color:var(--muted);font-size:15px;max-width:420px;}
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%;grid-auto-rows:1fr;}
+  .type-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px 18px;}
+  .type-card h3{font-size:15px;margin-bottom:4px;font-family:'Epilogue',sans-serif;text-transform:none;letter-spacing:0;font-weight:700;}
+  .type-card p{font-size:13px;color:var(--muted);}
+
+  /* ── RESULTS ── */
+  .result-card{padding:0;overflow:hidden;display:flex;flex-direction:column;}
+  .result-card img{width:100%;height:220px;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);}
+  .result-card .body{padding:22px 22px 26px;}
+  .result-card .who{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;}
+  .result-card .stat{font-family:'Anton',sans-serif;font-size:42px;color:var(--accent);line-height:1;margin-bottom:6px;}
+  .result-card .stat small{font-size:18px;color:var(--accent-light);}
+  .result-card h3{font-size:16px;margin-bottom:8px;}
+  .result-card p{font-size:13.5px;}
+
+  /* ── CASE STUDY ── */
+  .ba{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:36px;align-items:stretch;}
+  .ba-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;}
+  .ba-card.after{border-color:rgba(255,109,0,.4);}
+  .ba-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .ba-card li{font-size:14.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.55;}
+  .ba-card li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--muted2);}
+  .ba-card.after li::before{background:var(--accent);}
+  .ba-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:180px;margin:0 auto;}
+  .ba-mid .arrow{color:var(--accent);font-size:22px;margin-bottom:8px;}
+  .ba-mid p{font-size:12.5px;color:var(--muted);line-height:1.5;}
+  .onq-quote{
+    display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+    margin-top:28px;background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  }
+  .onq-quote img{width:132px;height:132px;object-fit:cover;border-radius:16px;}
+  .onq-quote blockquote{font-size:18px;line-height:1.5;color:#fff;font-weight:500;}
+  .onq-quote cite{display:block;margin-top:12px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+
+  /* ── JAMES / TESTIMONIALS ── */
+  .james{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:8px;
+  }
+  .james h2{margin-bottom:16px;}
+  .chat{
+    background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  }
+  .chat-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px;}
+  .chat-head img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+  .chat-head strong{display:block;font-size:14px;}
+  .chat-head span{font-size:12px;color:var(--muted2);}
+  .chat-meta{font-size:13px;margin-bottom:14px;color:var(--muted);}
+  .chat-meta strong{color:#fff;}
+  .bubble{
+    background:#2a2a2a;border-radius:16px;padding:10px 14px;margin-bottom:8px;
+    font-size:14px;line-height:1.5;color:#eee;
+  }
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;}
+  .quote-card{background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;}
+  .quote-card .hl{color:var(--accent-light);}
+  .quote-card p{font-size:15px;line-height:1.65;color:#eee;flex:1;}
+  .quote-card .who{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;}
+  .avatar{
+    width:36px;height:36px;border-radius:50%;object-fit:cover;background:#2a2a2a;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;
+  }
+  .quote-card .who strong{display:block;font-size:14px;color:#fff;}
+  .quote-card .who span{font-size:12px;color:var(--muted2);}
+
+  /* ── FOR / NOT FOR ── */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;align-items:stretch;}
+  .split > .card{height:100%;}
+  .for-card li,.not-card li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--muted);}
+  .for-card li:last-child,.not-card li:last-child{border-bottom:none;}
+  .for-card strong,.not-card strong{color:#fff;display:block;margin-bottom:2px;}
+  .threshold{
+    margin-top:16px;grid-column:1/-1;
+    background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+    font-size:15px;color:var(--muted);line-height:1.65;
+  }
+  .threshold strong{color:#fff;}
+  .not-card li{padding-left:0;}
+  .x{color:var(--accent);font-weight:700;margin-right:8px;}
+
+  /* ── INVESTMENT ── */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;align-items:stretch;}
+  .price-card{height:100%;}
+  .price-card{background:var(--bg3);border:1px solid var(--line);border-radius:24px;padding:32px 28px;position:relative;height:100%;}
+  .price-card.featured{
+    border:1.5px solid var(--accent);
+    background:radial-gradient(ellipse at 0% 0%,rgba(255,109,0,.16),transparent 55%),var(--bg3);
+  }
+  .pill{
+    display:inline-block;background:var(--accent);color:#000;
+    font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 10px;border-radius:100px;margin-bottom:16px;
+  }
+  .pill-ghost{
+    background:transparent;color:var(--muted);border:1px solid var(--line);
+  }
+  .price{font-family:'Anton',sans-serif;font-size:clamp(48px,7vw,72px);line-height:.9;margin-bottom:6px;}
+  .price span{font-family:'Epilogue',sans-serif;font-size:16px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0;text-transform:none;}
+  .price-note{font-size:14.5px;color:var(--muted);margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .price-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .price-card li{font-size:14.5px;color:#ddd;padding-left:18px;position:relative;}
+  .price-card li::before{content:'';position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--accent);}
+  .exclude{margin-top:18px;font-size:13px;color:var(--muted2);max-width:var(--max);}
+
+  /* ── COMMITMENT ── */
+  .commit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;}
+
+  /* ── INSIGHTS ── */
+  .insight{background:var(--bg3);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-top:32px;}
+  .insight-line{display:flex;gap:10px;font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+  .insight-line:last-child{margin-bottom:0;}
+  .insight-line span{color:var(--accent);flex-shrink:0;}
+
+  /* ── NEXT STEPS ── */
+  #next-steps{padding:96px 40px;max-width:var(--max);margin:0 auto;}
+  .step-row{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line);}
+  .step-row:last-child{border-bottom:none;}
+  .step-n{
+    width:42px;height:42px;border-radius:50%;flex-shrink:0;
+    background:rgba(255,109,0,.12);border:1px solid rgba(255,109,0,.35);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;
+  }
+  .step-row h3{font-family:'Epilogue',sans-serif;text-transform:none;letter-spacing:0;font-size:16px;font-weight:700;margin-bottom:4px;}
+  .step-row p{font-size:14px;color:var(--muted);}
+
+  /* ── CLOSE ── */
+  .close{
+    text-align:center;padding:100px 40px 80px;
+    background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,109,0,.12),transparent 60%),#000;
+    border-top:1px solid var(--line);
+  }
+  .close h2{font-size:clamp(34px,5vw,56px);margin:10px 0 18px;}
+  .close p{max-width:560px;margin:0 auto 28px;color:var(--muted);font-size:16px;line-height:1.75;}
+  .fine-print{font-size:12px;color:rgba(250,250,250,.35);margin-top:14px;}
+
+  @media (max-width:860px){
+    #hero{padding:90px 20px 80px;min-height:auto;}
+    .hero-sub{font-size:15px;}
+    .steps,.five-panel,.type-grid,.ba,.james,.quotes,.split,.price-grid,.commit-grid{grid-template-columns:1fr;}
+    .ba-mid{max-width:none;padding:8px 0;}
+    .onq-quote{grid-template-columns:1fr;text-align:left;}
+    .onq-quote img{width:100px;height:100px;}
+    .five-hero{padding:28px 24px;}
+    #next-steps,.close{padding-left:20px;padding-right:20px;}
+    .result-card img{height:200px;}
+  }
+</style>
+</head>
+<body class="{{BODY_CLASS}}">
+{{SAMPLE_BANNER}}
+
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="logos-row">
+    <img class="wordmark" src="{{WORDMARK}}" alt="WeBuild Media">
+    {{CLIENT_LOGO_BLOCK}}
+  </div>
+  <div class="hero-tag">Exclusive Proposal · {{DATE_DISPLAY}}</div>
+  <div class="hero-prepared">Prepared exclusively for</div>
+  <div class="hero-client">{{COMPANY_HERO}}</div>
+  <p class="hero-sub">Hi {{CLIENT_FIRST}} — this is how the Build Trust System is going to help {{COMPANY}} get chosen for your value, not your price. Built just for you.</p>
+  <div class="btn-row hero-ctas">
+    <a class="btn btn-primary" href="#question">See the plan →</a>
+    <a class="btn btn-ghost" href="{{AGREEMENT_HREF}}">Review &amp; Sign Agreement</a>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</section>
+
+<section class="sec-wide" id="question">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">The question every client asks</div>
+      <h2 class="sec-title">“Why should I choose this<br>builder over the others?”</h2>
+      <p class="sec-body">Your next client will look you up before they ever speak to you. Your projects, your reputation, your socials, your past clients. That is where trust makes the difference.</p>
+    </div>
+    {{NOTES_SECTION}}
+  </div>
+</section>
+
+<section class="sec" id="system">
+  <div class="reveal">
+    <div class="sec-tag">The Build Trust System</div>
+    <h2 class="sec-title">Be chosen for your value.<br><span class="accent">Not your price.</span></h2>
+    <p class="sec-body">When a prospect compares two builders, both often produce quality work. What they struggle to understand is why one is worth paying more for. The Build Trust System is a done-for-you monthly content system that shows them the people, standards and experience behind your work.</p>
+    <div class="process-chips">
+      <span>Strategy</span><span>Planning</span><span>Scripts</span><span>Filming</span><span>Editing</span><span>Delivery</span>
+    </div>
+    <p class="pull">The goal is simple: help the right clients understand why you're worth choosing before they ever ask for a quote.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3>Strategise</h3>
+      <div class="sub">Find your competitive advantage</div>
+      <p>A dedicated strategy and onboarding session to understand your business, ideal clients and competitors. We find what sets you apart and script content around it.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <h3>Capture</h3>
+      <div class="sub">Turn your business into proof</div>
+      <p>A planned half-day filming session each month, capturing the stories, standards and projects that demonstrate the value behind your business.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <h3>Deliver</h3>
+      <div class="sub">Build trust through consistency</div>
+      <p>Five finished videos and photography every month, each with a clear job: awareness, expertise, social proof or confidence to choose you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-wide" id="outcomes">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">Core outcomes</div>
+      <h2 class="sec-title">More than content.<br>A better reason to choose you.</h2>
+    </div>
+    <div class="grid-2" style="margin-top:36px;">
+      <div class="card reveal">
+        <div class="kicker">Enquiries</div>
+        <h3>Attract better-quality enquiries</h3>
+        <p>Show prospects who you are, what you build and what makes you different, so the right people recognise your value before the first conversation.</p>
+      </div>
+      <div class="card reveal">
+        <div class="kicker">Margin</div>
+        <h3>Win projects without competing on price alone</h3>
+        <p>Your content communicates the value behind your price, so the conversation becomes about more than who is cheapest.</p>
+      </div>
+      <div class="card reveal">
+        <div class="kicker">Trust</div>
+        <h3>Build trust before the first meeting</h3>
+        <p>Client testimonials, completed-project videos, walkthroughs and your builder story give prospects a feel for working with you.</p>
+      </div>
+      <div class="card reveal">
+        <div class="kicker">Reputation</div>
+        <h3>An online presence that matches the business</h3>
+        <p>You've invested years into your reputation, team and projects. Consistent content makes your presence reflect the business behind the builds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="monthly">
+  <div class="reveal">
+    <div class="sec-tag">Every month</div>
+    <h2 class="sec-title">What {{COMPANY}} gets<br>every month.</h2>
+  </div>
+  <div class="five-panel">
+    <div class="five-hero reveal">
+      <div class="big">5</div>
+      <h3>Finished videos.<br>Every month.</h3>
+      <p>Plus photography from the shoot. No planning every video, writing every script or managing the edit yourself.</p>
+    </div>
+    <div class="type-grid">
+      <div class="type-card reveal"><h3>Builder story</h3><p>Why clients should choose you.</p></div>
+      <div class="type-card reveal"><h3>Client testimonials</h3><p>The experience you provide, in their words.</p></div>
+      <div class="type-card reveal"><h3>Project walkthroughs</h3><p>Craftsmanship and attention to detail.</p></div>
+      <div class="type-card reveal"><h3>Completed builds</h3><p>Your finished work brought to life.</p></div>
+      <div class="type-card reveal"><h3>Educational content</h3><p>Helping prospects make informed decisions.</p></div>
+      <div class="type-card reveal"><h3>Photography</h3><p>Stills that lift your whole online presence.</p></div>
+    </div>
+  </div>
+  <p class="pull reveal">You focus on building exceptional homes. We make the value behind them visible.</p>
+</section>
+
+<section class="sec-wide" id="results">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">Real builders. Real growth.</div>
+      <h2 class="sec-title">A different way<br>to win work.</h2>
+    </div>
+    <div class="grid-3" style="margin-top:36px;">
+      <article class="card result-card reveal">
+        <img src="{{IMG_BRENDAN}}" alt="Brendan, OnQ Building Group">
+        <div class="body">
+          <div class="who">Brendan · OnQ Building Group</div>
+          <div class="stat">$850K+ <small>/mo</small></div>
+          <h3>Clients ready to sign before the call</h3>
+          <p>Projected for $3-4M a year. Now exceeding it at $850K+ a month, with Brendan running the business from the office.</p>
+        </div>
+      </article>
+      <article class="card result-card reveal">
+        <img src="{{IMG_LUKE}}" alt="Luke, Luxury Bathrooms &amp; Kitchens">
+        <div class="body">
+          <div class="who">Luke · Luxury Bathrooms &amp; Kitchens</div>
+          <div class="stat">$1.4M</div>
+          <h3>From tiler to builder</h3>
+          <p>Luke made the jump from tiling into building and generated approximately $1.4 million in his first year. He now runs a team of 4.</p>
+        </div>
+      </article>
+      <article class="card result-card reveal">
+        <img src="{{IMG_JAMES}}" alt="James Wellington">
+        <div class="body">
+          <div class="who">James Wellington</div>
+          <div class="stat">$1M</div>
+          <h3>$1M in sales from one launch</h3>
+          <p>James launched his offer and hit $1 million in sales off a single video that reached 170K views.</p>
+        </div>
+      </article>
+    </div>
+    <p class="pull reveal">When people understand who you are and see the quality of your work before they contact you, the sales conversation starts from a different place.</p>
+  </div>
+</section>
+
+<section class="sec" id="case-study">
+  <div class="reveal">
+    <div class="sec-tag">Case study · OnQ Building Group</div>
+    <h2 class="sec-title">It wasn't the ad spend.<br><span class="accent">It was who was clicking.</span></h2>
+  </div>
+  <div class="ba">
+    <div class="ba-card reveal">
+      <div class="kicker" style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin-bottom:14px;">Before</div>
+      <ul>
+        <li>Close to $1M in revenue</li>
+        <li>Brendan running the business full time and quoting every lead himself</li>
+        <li>3 to 4 quotes some days, closing only 1</li>
+        <li>Already running ads with another agency, attracting the wrong people</li>
+      </ul>
+    </div>
+    <div class="ba-mid reveal">
+      <div class="arrow">→</div>
+      <p>We rebuilt the content around his team, their knowledge and real completed renovations</p>
+    </div>
+    <div class="ba-card after reveal">
+      <div class="kicker" style="font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">After</div>
+      <ul>
+        <li>Clients ready to sign before the call</li>
+        <li>Brendan hasn't needed to be onsite in over a year</li>
+        <li>Runs ONQ from the office with his own manager</li>
+        <li>Projected for $3-4M a year. Now exceeding it at $850K+ per month</li>
+      </ul>
+    </div>
+  </div>
+  <div class="onq-quote reveal">
+    <img src="{{IMG_BRENDAN}}" alt="Brendan, OnQ Building Group">
+    <div>
+      <blockquote>One homeowner told us on camera they'd already chosen Brendan before the quote. Something another homeowner said struck a chord, and every other builder's quote got dismissed.</blockquote>
+      <cite>OnQ client testimonial</cite>
+    </div>
+  </div>
+</section>
+
+<section class="sec-wide" id="testimonials">
+  <div class="inner">
+    <div class="james">
+      <div class="reveal">
+        <div class="sec-tag">In their words</div>
+        <h2 class="sec-title">“Who filmed<br>that?”</h2>
+        <p class="sec-body">James Wellington sent us this after the reel we produced for him reached 170K views and drove a $1M launch. Content good enough that his own marketing team wanted to know who made it.</p>
+      </div>
+      <div class="chat reveal">
+        <div class="chat-head">
+          <img src="{{IMG_JAMES}}" alt="James Wellington">
+          <div><strong>James Wellington</strong><span>Client</span></div>
+        </div>
+        <div class="chat-meta"><strong>170K views</strong> · Reel by James Wellington</div>
+        <div class="bubble">The OG</div>
+        <div class="bubble">We need to fly you to Goldie and do a remake 💪💪</div>
+        <div class="bubble">I just sent this to my marketing team and they were like, who filmed that haha we need a new version 😂😂</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:64px;">
+      <div class="sec-tag">What our clients say</div>
+      <h2 class="sec-title">Don't take our word for it.</h2>
+    </div>
+    <div class="quotes">
+      <article class="quote-card reveal">
+        <div class="kicker">A partner, not a supplier</div>
+        <p>“Me and Ken have been working together for over a year now... I see you as a mate first of all. You're good at what you do, communication's great... and <span class="hl">we've grown because of you as well.</span>”</p>
+        <div class="who">
+          <img class="avatar" src="{{IMG_BRENDAN}}" alt="">
+          <div><strong>Brendan</strong><span>Director, ONQ Building Group</span></div>
+        </div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="kicker">Professional from day one</div>
+        <p>“He looked really professional and <span class="hl">he looked like the right man for the job.</span> Got the job done and gave me what I wanted... When you have good content, it gives people an understanding of what we have and what we do.”</p>
+        <div class="who">
+          <div class="avatar">D</div>
+          <div><strong>Danny</strong><span>Premium Cranes</span></div>
+        </div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="kicker">Easy on camera</div>
+        <p>“Talking in front of a camera... at the start was a bit confronting, but <span class="hl">you made it really easy.</span> It's a lot better than I expected to be honest.”</p>
+        <div class="who">
+          <div class="avatar">K</div>
+          <div><strong>Kaiden</strong><span>Kbxter</span></div>
+        </div>
+      </article>
+      <article class="quote-card reveal">
+        <div class="kicker">Reliable at scale</div>
+        <p>“When I worked with other videographers, the issue with scheduling about 800 jobs a year back-to-back is availability... With WeBuild Media, <span class="hl">it was just a breeze.</span>”</p>
+        <div class="who">
+          <div class="avatar">J</div>
+          <div><strong>Jet</strong><span>Studio Floors</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="fit">
+  <div class="reveal">
+    <div class="sec-tag">Who this is for</div>
+    <h2 class="sec-title">Built for builders who take<br>pride in their work.</h2>
+  </div>
+  <div class="split">
+    <div class="card for-card reveal">
+      <div class="kicker">A good fit</div>
+      <ul>
+        <li><strong>High-end renovation builders</strong> Who want prospects to see the craftsmanship, thought and detail behind every project.</li>
+        <li><strong>Custom home builders</strong> Who create distinctive homes and need to show what makes their process, standards and experience different.</li>
+        <li><strong>Ready to invest</strong> Businesses ready to invest in their brand and long-term market position.</li>
+      </ul>
+    </div>
+    <div class="card not-card reveal">
+      <div class="kicker">This isn't for every builder. That's by design.</div>
+      <ul>
+        <li><span class="x">✕</span><strong>You compete on price</strong> We work with builders who want clients to understand the value behind their price.</li>
+        <li><span class="x">✕</span><strong>You want a one-off project</strong> Trust develops over time through consistent visibility, proof and familiarity.</li>
+        <li><span class="x">✕</span><strong>You expect overnight results</strong> A recognisable presence takes consistency.</li>
+        <li><span class="x">✕</span><strong>You won't show your work</strong> Your projects and standards are central to the story we tell.</li>
+        <li><span class="x">✕</span><strong>You want random videos</strong> Every piece of content has a purpose within your broader marketing.</li>
+        <li><span class="x">✕</span><strong>You won't invest in presentation</strong> Presenting your business professionally is the foundation.</li>
+      </ul>
+    </div>
+    <div class="threshold reveal">
+      <strong>$1M+ annual revenue, or around $100K+ per month.</strong>
+      You know a strong reputation isn't built in a day. It's built through consistent proof, repeated over time.
+    </div>
+  </div>
+  <p class="pull reveal">The best builders shouldn't have to rely on being the cheapest. They should be able to show people why they're worth choosing.</p>
+</section>
+
+<section class="sec-wide" id="investment">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-tag">Investment</div>
+      <h2 class="sec-title">One system.<br>Two ways to start.</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card featured reveal">
+        <div class="pill">Save $1,500</div>
+        <div class="price">$9,000<span>AUD upfront</span></div>
+        <p class="price-note">Full 90-day commitment, paid once.</p>
+        <ul>
+          <li>Dedicated strategy and onboarding session</li>
+          <li>Content strategy and scripting</li>
+          <li>One half-day filming session per month</li>
+          <li>Five finished videos per month</li>
+          <li>Photography from every production session</li>
+          <li>Editing and delivery of agreed content</li>
+        </ul>
+      </div>
+      <div class="price-card reveal">
+        <div class="pill pill-ghost">Monthly</div>
+        <div class="price">$3,500<span>AUD / month</span></div>
+        <p class="price-note">Three monthly payments. $10,500 AUD total.</p>
+        <ul>
+          <li>Same 90-day commitment</li>
+          <li>Same deliverables, month for month</li>
+          <li>Same strategy, filming and editing</li>
+        </ul>
+      </div>
+    </div>
+    <p class="exclude">Social media management, publishing, account management and community engagement are not included.</p>
+    <div style="margin-top:32px;" class="btn-row">
+      <a class="btn btn-primary" href="{{AGREEMENT_HREF}}">Review &amp; Sign Agreement →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="commitment">
+  <div class="reveal">
+    <div class="sec-tag">Our commitment to you</div>
+    <h2 class="sec-title">The work we agreed.<br>To the standard we agreed.</h2>
+    <p class="sec-body">Building trust takes consistency, so the system starts with 90 days. Over those three months we set your strategy, capture the stories that differentiate you and build a consistent body of content that communicates the quality of your work.</p>
+  </div>
+  <div class="commit-grid">
+    <div class="card reveal">
+      <div class="kicker">What we commit to</div>
+      <h3>Considered strategy, consistent execution, full accountability.</h3>
+      <p>If a deliverable doesn't meet the approved brief, we identify what's missing and take defined corrective action under our agreement.</p>
+    </div>
+    <div class="card reveal">
+      <div class="kicker">What we won't promise</div>
+      <h3>A set number of enquiries, contracts or revenue.</h3>
+      <p>Those outcomes depend on factors beyond content production. We'd rather be straight with you than sell you a number.</p>
+    </div>
+  </div>
+</section>
+
+<section id="next-steps">
+  <div class="reveal">
+    <div class="sec-tag">Next steps</div>
+    <h2 class="sec-title">Here's how we get started.</h2>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-n">1</div>
+    <div>
+      <h3>You review and sign the agreement</h3>
+      <p>Choose upfront or monthly payment, then sign when you're ready. That locks in {{COMPANY}}'s 90-day Build Trust System.</p>
+    </div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-n">2</div>
+    <div>
+      <h3>Strategy and onboarding session</h3>
+      <p>We find what sets you apart, understand your ideal clients and competitors, and script content around it.</p>
+    </div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-n">3</div>
+    <div>
+      <h3>Monthly half-day filming</h3>
+      <p>A planned session each month, capturing the stories, standards and projects that demonstrate the value behind your business.</p>
+    </div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-n">4</div>
+    <div>
+      <h3>Five finished videos and photography, every month</h3>
+      <p>Editing and delivery of the agreed content — without you planning every video, writing every script or managing the edit.</p>
+    </div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-n">5</div>
+    <div>
+      <h3>Ninety days of consistent proof</h3>
+      <p>Over the initial term we build a consistent body of content that communicates the quality of your work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="sign">
+  <div class="sec-tag">Ready to lock it in?</div>
+  <h2>Sign your agreement</h2>
+  <p>Everything in this proposal — the system, the deliverables, the 90-day commitment — is set out in your agreement. Open it to choose how you'd like to pay, then sign when you're ready.</p>
+  <a class="btn btn-primary" href="{{AGREEMENT_HREF}}">Review &amp; Sign Agreement →</a>
+  <p class="fine-print">Your clients are already forming opinions. If your online presence doesn't show the quality of your work, you leave the decision to price, assumptions and whatever your competitors choose to show. You've built a business worth choosing. Let's show people why.</p>
+</section>
+
+<footer>
+  <img class="wordmark" src="{{WORDMARK}}" alt="WeBuild Media">
+  <div class="cta">Ready to get started, {{CLIENT_FIRST}}?</div>
+  <p>This proposal was prepared exclusively for <strong style="color:#fff;">{{COMPANY}}</strong>.</p>
+  <p>WeBuild Media · <a href="https://webuildmedia.com.au">webuildmedia.com.au</a> · <a href="mailto:ken@webuildmedia.com.au">ken@webuildmedia.com.au</a></p>
+  <p class="fine">Nguyen Industry Pty Ltd trading as WeBuild Media</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e => e.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

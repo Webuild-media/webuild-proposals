@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Services Agreement — {{COMPANY}} × WeBuild Media</title>
+<link rel="icon" href="{{FAVICON}}">
+<style>
+{{FONT_CSS}}
+{{SHARED_CSS}}
+
+  body{background:#0a0a0a;}
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 80px;}
+  .top{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin:24px 0 28px;flex-wrap:wrap;
+  }
+  .top img.wordmark{height:36px;width:auto;}
+  .top a.back{font-size:13px;color:var(--muted);text-decoration:none;}
+  .top a.back:hover{color:var(--accent-light);}
+  .doc{
+    background:#141414;border:1px solid var(--line);border-radius:24px;padding:48px 44px;
+  }
+  .doc-head{text-align:center;margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line);}
+  .doc-head .kicker{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .doc-head h1{font-size:clamp(28px,5vw,42px);margin-bottom:12px;}
+  .meta{font-size:13px;color:var(--muted);}
+  .parties{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 36px;
+  }
+  .party{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:18px 18px;}
+  .party .lbl{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .party strong{display:block;font-size:15px;margin-bottom:4px;}
+  .party p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+  h2.clause{
+    font-family:'Anton',sans-serif;text-transform:uppercase;
+    font-size:22px;margin:36px 0 12px;color:#fff;letter-spacing:.02em;
+  }
+  .doc p,.doc li{font-size:15px;color:#d5d5d5;line-height:1.7;}
+  .doc p+p{margin-top:10px;}
+  .doc ol,.doc ul{margin:8px 0 0 20px;}
+  .doc li{margin:6px 0;}
+  .doc strong{color:#fff;font-weight:600;}
+
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px;}
+  .opt{
+    display:block;cursor:pointer;background:var(--bg3);border:1.5px solid var(--line);
+    border-radius:16px;padding:18px 16px;position:relative;transition:border-color .2s,background .2s;
+  }
+  .opt:has(input:checked){
+    border-color:var(--accent);
+    background:radial-gradient(ellipse at 0% 0%,rgba(255,109,0,.14),transparent 60%),var(--bg3);
+  }
+  .opt input[type=radio]{
+    appearance:none;-webkit-appearance:none;
+    width:18px;height:18px;border:2px solid #555;border-radius:50%;
+    position:absolute;top:18px;right:16px;margin:0;cursor:pointer;
+  }
+  .opt input[type=radio]:checked{
+    border-color:var(--accent);
+    background:radial-gradient(circle,var(--accent) 0 45%,transparent 48%);
+  }
+  .opt .pill{display:inline-block;background:var(--accent);color:#000;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:100px;margin-bottom:8px;}
+  .opt .amt{font-family:'Anton',sans-serif;font-size:32px;line-height:1;margin:4px 0 6px;}
+  .opt .amt span{font-family:'Epilogue',sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin-left:4px;text-transform:none;letter-spacing:0;}
+  .opt p{font-size:13px !important;color:var(--muted) !important;}
+
+  .notice{
+    background:rgba(255,109,0,.08);border:1px solid rgba(255,109,0,.25);
+    border-radius:12px;padding:12px 14px;font-size:13px;color:#E8C9A8;margin:12px 0 0;
+  }
+
+  .sign-box{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);}
+  .sign-box h2{margin-top:0;}
+  label.fld{display:block;font-size:13px;font-weight:600;color:#eee;margin:16px 0 6px;}
+  input[type=text],input[type=date]{
+    width:100%;background:#0e0e0e;border:1px solid var(--line);border-radius:10px;
+    color:#fff;padding:12px 14px;font-size:15px;
+  }
+  input[type=text]:focus,input[type=date]:focus{outline:none;border-color:var(--accent);}
+  .sig-wrap{background:#f4f0ea;border-radius:12px;overflow:hidden;border:1px solid #ddd;}
+  #sig-canvas{width:100%;height:180px;display:block;cursor:crosshair;touch-action:none;}
+  .sig-actions{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#ebe6de;color:#333;font-size:12px;}
+  .sig-actions button{
+    background:transparent;border:1px solid #bbb;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:12px;font-weight:600;
+  }
+  .check{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:14px;color:#d5d5d5;line-height:1.5;}
+  .check input{margin-top:4px;accent-color:var(--accent);flex-shrink:0;}
+  .error{color:#ff8a6a;font-size:13px;margin-top:10px;display:none;}
+  .error.show{display:block;}
+
+  #confirm{
+    display:none;text-align:center;padding:20px 0 8px;
+  }
+  #confirm.show{display:block;}
+  #confirm h2{font-size:32px;margin:8px 0 12px;}
+  #confirm p{color:var(--muted);}
+  #confirm-record{
+    text-align:left;background:var(--bg3);border:1px solid var(--line);
+    border-radius:16px;padding:20px;margin:24px auto;max-width:520px;
+  }
+  #confirm-record p{font-size:14px;margin:6px 0;color:#ddd;}
+  #confirm-sig{max-width:100%;background:#f4f0ea;border-radius:10px;margin-top:12px;}
+  #sign-form.hide{display:none;}
+
+  @media (max-width:700px){
+    .doc{padding:28px 20px;}
+    .wrap{padding:16px 16px 60px;}
+    .parties,.opt-grid{grid-template-columns:1fr;}
+  }
+  @media print{
+    .draft-banner,.sample-banner,.top a.back,#sign-form .btn, .sig-actions{display:none !important;}
+    body, .doc{background:#fff;color:#000;}
+    .doc p,.doc li,.party p{color:#222;}
+  }
+</style>
+</head>
+<body class="{{BODY_CLASS}}">
+{{SAMPLE_BANNER}}
+{{DRAFT_BANNER}}
+
+<div class="wrap">
+  <div class="top">
+    <img class="wordmark" src="{{WORDMARK}}" alt="WeBuild Media">
+    <a class="back" href="{{PROPOSAL_HREF}}">← Back to proposal</a>
+  </div>
+
+  <article class="doc">
+    <header class="doc-head">
+      <div class="kicker">Services agreement</div>
+      <h1>The Build Trust System</h1>
+      <p class="meta">Date: {{DATE_DISPLAY}} · Ref: {{REF}}</p>
+    </header>
+
+    <div class="parties">
+      <div class="party">
+        <div class="lbl">Service provider</div>
+        <strong>Nguyen Industry Pty Ltd</strong>
+        <p>Trading as WeBuild Media<br>ABN: {{ABN}}<br><a href="mailto:ken@webuildmedia.com.au">ken@webuildmedia.com.au</a></p>
+      </div>
+      <div class="party">
+        <div class="lbl">Client</div>
+        <strong>{{COMPANY}}</strong>
+        <p>{{CLIENT_FULL}}</p>
+      </div>
+    </div>
+
+    <h2 class="clause">1. Parties</h2>
+    <p>This agreement is between <strong>Nguyen Industry Pty Ltd</strong> trading as WeBuild Media (ABN {{ABN}}) (“WeBuild Media”, “we”, “us”) and <strong>{{COMPANY}}</strong> (“the Client”, “you”), represented for the purposes of this agreement by {{CLIENT_FULL}}.</p>
+
+    <h2 class="clause">2. Purpose</h2>
+    <p>{{COMPANY}} engages WeBuild Media to provide the <strong>Build Trust System</strong> — a done-for-you monthly content partnership — for an initial term of 90 days. The system is designed to help the right clients understand why the Client is worth choosing, before they ever ask for a quote, by showing the people, standards and experience behind the work.</p>
+
+    <h2 class="clause">3. Initial term</h2>
+    <p>The initial term is <strong>90 days</strong> from the start date agreed in writing after this agreement is signed (or, if no later date is agreed, from the date of signing). Building trust takes consistency, so the system starts with this 90-day period. Over those three months we set your strategy, capture the stories that differentiate you and build a consistent body of content that communicates the quality of your work.</p>
+
+    <h2 class="clause">4. Deliverables</h2>
+    <p>During the initial term, WeBuild Media will provide:</p>
+    <ul>
+      <li>A dedicated strategy and onboarding session, to understand your business, ideal clients and competitors, find what sets you apart, and script content around it.</li>
+      <li>Content strategy and scripting.</li>
+      <li>One planned half-day filming session per month, capturing the stories, standards and projects that demonstrate the value behind your business.</li>
+      <li>Five finished videos per month, each with a clear job: awareness, expertise, social proof or confidence to choose you. Typical video types include builder story, client testimonials, project walkthroughs, completed builds and educational content.</li>
+      <li>Photography from every production session.</li>
+      <li>Editing and delivery of the agreed content.</li>
+    </ul>
+    <p>The mix of video types in any given month is planned in the strategy and may vary with what is available to film (for example, client availability for testimonials or the stage of a project).</p>
+
+    <h2 class="clause">5. What is not included</h2>
+    <p>Social media management, publishing, account management and community engagement are <strong>not included</strong>. Paid advertising, media spend, website design or build, and work beyond the monthly deliverables in clause 4 are also not included unless we agree them separately in writing.</p>
+
+    <h2 class="clause">6. Fees and payment</h2>
+    <p>There is one system and two ways to start. You must select one option below. Amounts are shown in Australian dollars (AUD), as presented in WeBuild Media’s current proposal. This draft does not add a GST statement; tax treatment should be confirmed before this agreement is used.</p>
+
+    <div class="opt-grid">
+      <label class="opt">
+        <div class="pill">Save $1,500</div>
+        <input type="radio" name="payment" value="upfront" id="pay-upfront">
+        <div class="amt">$9,000<span>AUD upfront</span></div>
+        <p>Full 90-day commitment, paid once. Due on signing, or on a start date we agree in writing.</p>
+      </label>
+      <label class="opt">
+        <div class="pill" style="background:transparent;color:var(--muted);border:1px solid var(--line);">Monthly</div>
+        <input type="radio" name="payment" value="monthly" id="pay-monthly">
+        <div class="amt">$3,500<span>AUD / month</span></div>
+        <p>Three monthly payments. $10,500 AUD total. The first payment is due on signing (or an agreed start date); the second and third payments are due 30 and 60 days after that due date.</p>
+      </label>
+    </div>
+    <p>The monthly option is the same 90-day commitment, with the same deliverables, month for month, and the same strategy, filming and editing.</p>
+    <p>Work may be paused if an agreed payment remains outstanding, after we have given you written notice and a reasonable opportunity to pay.</p>
+
+    <h2 class="clause">7. Our commitment and corrective action</h2>
+    <p>We commit to considered strategy, consistent execution and full accountability. If a deliverable does not meet the approved brief, we will identify what is missing and take corrective action: we will agree the gap against that brief and re-deliver the affected item at no additional fee, within a reasonable time.</p>
+    <p>Reasonable revisions to bring a deliverable in line with the approved brief are included. Changes that are a new brief (for example, a different concept, location or story after approval) may be treated as additional work and quoted separately.</p>
+
+    <h2 class="clause">8. No guaranteed results</h2>
+    <p>We will not promise a set number of enquiries, contracts or revenue. Those outcomes depend on factors beyond content production. We would rather be straight with you than sell you a number. Nothing in the proposal or this agreement is a guarantee of business results.</p>
+
+    <h2 class="clause">9. Your responsibilities</h2>
+    <p>To deliver the system we need your reasonable cooperation, including:</p>
+    <ul>
+      <li>Timely input at the strategy and onboarding session, and reasonably prompt feedback on scripts and cuts we send you for approval.</li>
+      <li>Safe, agreed access to sites, projects, people and assets to be filmed or photographed, including any permissions needed from homeowners, staff or subcontractors.</li>
+      <li>Making key people available for the planned half-day filming session each month, and helping to arrange client testimonial interviews where those are part of the plan.</li>
+      <li>Telling us, in advance, about safety requirements, confidential areas or anything we must not film.</li>
+    </ul>
+    <p>If a filming day has to be cancelled or moved with less than two business days’ notice for reasons within your control, we may need to reschedule to a later date in that month or the next, and additional costs (if any) will be discussed with you before they are incurred.</p>
+
+    <h2 class="clause">10. Intellectual property and use of content</h2>
+    <p>WeBuild Media owns the copyright in the content we produce under this agreement, including videos, photography, scripts and project files, until and unless we agree otherwise in writing.</p>
+    <p>On payment of the fees that relate to a delivered item, we grant {{COMPANY}} a non-exclusive, perpetual licence to use that delivered content in its own marketing and business communications (including website, social media, presentations and paid ads that the Client runs itself).</p>
+    <p>WeBuild Media may use extracts of the content, and your name and logo, in our own portfolio, website and proposals, unless you ask us in writing not to. We will not sell the content to others as stock footage.</p>
+    <p>This licence does not include raw footage or project files unless we agree that separately. Music, fonts or stock we license from third parties may carry their own usage terms, which we will pass on if they limit your use.</p>
+
+    <h2 class="clause">11. After the initial term — cancellation and continuation</h2>
+    <p>The initial 90-day term is a commitment for that period. Either party may end the arrangement at the end of the initial term by giving the other <strong>14 days’ written notice</strong> before the term ends.</p>
+    <p>If no notice is given, the arrangement continues on a month-to-month basis after the initial term, at the then-current monthly rate we confirm with you in writing (the proposal rate of $3,500 AUD per month applies unless we agree a different rate). After the initial term, either party may cancel the ongoing arrangement by giving <strong>30 days’ written notice</strong>.</p>
+    <p>Fees already paid for the initial term are not refundable if you cancel early, except where Australian Consumer Law requires otherwise, or where we are in material breach and have not remedied it within a reasonable time after written notice. If we cancel early for a reason other than your material breach, we will refund a fair portion of any fees paid in advance for work not yet delivered.</p>
+
+    <h2 class="clause">12. General</h2>
+    <ul>
+      <li>This agreement is governed by the laws of Victoria, Australia. The courts of Victoria have jurisdiction.</li>
+      <li>This document, together with the proposal prepared for {{COMPANY}} dated {{DATE_DISPLAY}}, is the entire agreement for the Build Trust System. If there is a conflict, this agreement prevails on commercial terms; the proposal describes the system and examples of our work.</li>
+      <li>Changes must be agreed in writing (email is enough).</li>
+      <li>Neither party is liable for delay or failure caused by events beyond reasonable control (including weather, illness, site closures or access being withdrawn by a third party), provided the affected party tells the other promptly and takes reasonable steps to resume.</li>
+      <li>A party’s liability under this agreement is limited, to the extent permitted by law, to the fees paid under this agreement in the 90 days before the claim. This does not limit liability that cannot legally be limited, including for fraud or for consumer guarantees that cannot be excluded.</li>
+      <li>Notices may be sent by email to ken@webuildmedia.com.au and to the Client email provided at signing, and are taken to be received on the next business day after sending, unless a delivery-failure notice is received.</li>
+    </ul>
+
+    <p class="notice"><strong>Draft for review — not legal advice.</strong> This agreement has been drafted from WeBuild Media’s proposal deck for Ken to review. It should be checked (and, if needed, legally reviewed) before it is used with a real client. Signing in this preview does not send the agreement anywhere or create a filed contract.</p>
+
+    <div class="sign-box" id="sign-box">
+      <h2 class="clause">13. Signing</h2>
+      <p>By signing, you confirm you are authorised to enter this agreement for {{COMPANY}}, you have read it, and you accept the payment option you selected above.</p>
+
+      <form id="sign-form" novalidate>
+        <label class="fld" for="typed-name">Full name (typed)</label>
+        <input type="text" id="typed-name" name="typed_name" autocomplete="name" placeholder="Your full name" required>
+
+        <label class="fld">Drawn signature</label>
+        <div class="sig-wrap">
+          <canvas id="sig-canvas" width="720" height="180" aria-label="Signature pad"></canvas>
+          <div class="sig-actions">
+            <span>Sign with your mouse or finger</span>
+            <button type="button" id="sig-clear">Clear</button>
+          </div>
+        </div>
+
+        <label class="fld" for="sign-date">Date</label>
+        <input type="date" id="sign-date" name="sign_date" value="{{TODAY_ISO}}" required>
+
+        <label class="fld" for="sign-email">Email for the record</label>
+        <input type="text" id="sign-email" name="sign_email" autocomplete="email" placeholder="you@company.com">
+
+        <label class="check">
+          <input type="checkbox" id="auth-check">
+          <span>I am authorised to enter this agreement on behalf of {{COMPANY}}.</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="accept-check">
+          <span>I have read this draft agreement, selected a payment option, and accept these terms for review purposes. I understand this preview does not lodge a legally filed copy with WeBuild Media until a final process is in place.</span>
+        </label>
+
+        <p class="error" id="form-error"></p>
+        <div style="margin-top:22px;">
+          <button type="submit" class="btn btn-primary">Submit signature</button>
+        </div>
+      </form>
+
+      <div id="confirm">
+        <div class="kicker" style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);">Preview confirmation</div>
+        <h2>Signature recorded on this page only</h2>
+        <p>Nothing has been sent to WeBuild Media. This is a local preview so Ken can review how signing would work. A production version would need a way to capture the submission (for example Formspree, a GoHighLevel webhook, or email with the signature image attached).</p>
+        <div id="confirm-record"></div>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print this page</button>
+      </div>
+    </div>
+  </article>
+
+  <p style="text-align:center;margin-top:28px;font-size:12px;color:rgba(250,250,250,.35);">
+    Nguyen Industry Pty Ltd trading as WeBuild Media · <a href="mailto:ken@webuildmedia.com.au">ken@webuildmedia.com.au</a> · <a href="https://webuildmedia.com.au">webuildmedia.com.au</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('sig-canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, hasInk = false, last = null;
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: (src.clientX - r.left) * (canvas.width / r.width), y: (src.clientY - r.top) * (canvas.height / r.height) };
+  }
+  function start(e) { e.preventDefault(); drawing = true; last = pos(e); }
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+    hasInk = true;
+  }
+  function end() { drawing = false; last = null; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+
+  document.getElementById('sig-clear').addEventListener('click', function () {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasInk = false;
+  });
+
+  const form = document.getElementById('sign-form');
+  const err = document.getElementById('form-error');
+  function showErr(msg) { err.textContent = msg; err.classList.add('show'); }
+  function hideErr() { err.classList.remove('show'); err.textContent = ''; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideErr();
+    const pay = document.querySelector('input[name="payment"]:checked');
+    const name = document.getElementById('typed-name').value.trim();
+    const date = document.getElementById('sign-date').value;
+    const email = document.getElementById('sign-email').value.trim();
+    function canvasHasInk() {
+      if (hasInk) return true;
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      for (let i = 3; i < data.length; i += 4) { if (data[i] > 10) return true; }
+      return false;
+    }
+    if (!pay) return showErr('Please select a payment option ($9,000 AUD upfront or $3,500 AUD / month).');
+    if (!name) return showErr('Please type your full name.');
+    if (!canvasHasInk()) return showErr('Please draw your signature.');
+    if (!date) return showErr('Please enter the date.');
+    if (!document.getElementById('auth-check').checked) return showErr('Please confirm you are authorised to sign for the company.');
+    if (!document.getElementById('accept-check').checked) return showErr('Please confirm you have read and accept this draft.');
+
+    const payLabel = pay.value === 'upfront'
+      ? '$9,000 AUD upfront (full 90-day commitment, paid once; save $1,500)'
+      : '$3,500 AUD / month × 3 ($10,500 AUD total)';
+
+    const record = {
+      type: 'webuild-media-agreement-preview',
+      ref: '{{REF}}',
+      company: {{COMPANY_JS}},
+      client_name: {{CLIENT_FULL_JS}},
+      signer_name: name,
+      signer_email: email,
+      date: date,
+      payment_option: pay.value,
+      payment_label: payLabel,
+      signed_at_local: new Date().toISOString(),
+      signature_png: canvas.toDataURL('image/png'),
+      note: 'Preview only — not transmitted to a server.'
+    };
+
+    try { localStorage.setItem('wbm-agreement-{{REF}}', JSON.stringify(record)); } catch (err) {}
+
+    const box = document.getElementById('confirm-record');
+    box.innerHTML =
+      '<p><strong>Ref:</strong> {{REF}}</p>' +
+      '<p><strong>Company:</strong> ' + escapeHtml({{COMPANY_JS}}) + '</p>' +
+      '<p><strong>Signed by:</strong> ' + escapeHtml(name) + (email ? ' (' + escapeHtml(email) + ')' : '') + '</p>' +
+      '<p><strong>Date:</strong> ' + escapeHtml(date) + '</p>' +
+      '<p><strong>Payment option:</strong> ' + escapeHtml(payLabel) + '</p>' +
+      '<p><strong>Signature:</strong></p>' +
+      '<img id="confirm-sig" alt="Drawn signature" src="' + record.signature_png + '">';
+
+    form.classList.add('hide');
+    document.getElementById('confirm').classList.add('show');
+    document.getElementById('confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+})();
+</script>
+</body>
+</html>
